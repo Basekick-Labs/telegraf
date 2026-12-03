@@ -37,7 +37,7 @@ func (g *group) add(m telegraf.Metric) {
 	}
 
 	// Always add timestamp column
-	g.columns["time"] = append(g.columns["time"], m.Time().UnixMilli())
+	g.columns["time"] = append(g.columns["time"], m.Time().UnixMicro())
 	set["time"] = true
 
 	// For any existing columns not in this metric, append nil to maintain alignment

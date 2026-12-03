@@ -304,7 +304,7 @@ func TestMessagePackEncoding(t *testing.T) {
 				"usage_system": float64(2.5),
 				"usage_user":   float64(2.0),
 			},
-			time.Unix(1633024800, 0),
+			time.Unix(946684800, 123_456_789),
 		),
 		metric.New(
 			"cpu",
@@ -318,7 +318,7 @@ func TestMessagePackEncoding(t *testing.T) {
 				"usage_system": float64(4.5),
 				"usage_user":   float64(10.5),
 			},
-			time.Unix(1633024801, 0),
+			time.Unix(1633024801, 987_654_321),
 		),
 	}
 
@@ -342,6 +342,8 @@ func TestMessagePackEncoding(t *testing.T) {
 	timeArray, ok := timeCol.([]any)
 	require.True(t, ok)
 	require.Len(t, timeArray, 2)
+	require.Equal(t, int64(946684800123456), timeArray[0])
+	require.Equal(t, int64(1633024801987654), timeArray[1])
 
 	// Verify tag columns
 	hostCol := columnsMap["host"].([]any)
